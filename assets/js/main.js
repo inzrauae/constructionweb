@@ -57,8 +57,9 @@
 
         // Mobile Menu
         function mobileMenu() {
-            $("header.main-header").after('<div class="mobile-navigation-menu"><button id="mobile-menu-close"><i class="la la-close"></i></button></div>');
-            var menuWrapper = $("header.main-header .header-menu-wrap .nav-menu").clone();
+            var mainHeader = $("header.main-header").first();
+            mainHeader.after('<div class="mobile-navigation-menu"><button id="mobile-menu-close"><i class="la la-close"></i></button></div>');
+            var menuWrapper = mainHeader.find(".header-menu-wrap .nav-menu").clone();
             $('.mobile-navigation-menu #mobile-menu-close').after(menuWrapper);
 
             $("#mobile-menu-close, .mobile-menu-icon").on("click", function () {
