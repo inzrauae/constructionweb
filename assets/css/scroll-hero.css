@@ -17,7 +17,7 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    height: 100svh;
+    height: 100lvh;
     overflow: hidden;
     background:
         radial-gradient(120% 70% at 70% 62%, #2b4378 0%, #1a2c55 45%, var(--sh-navy) 100%);
@@ -38,13 +38,32 @@
     transition: opacity 900ms ease;
 }
 
-.scroll-hero.is-ready .scroll-hero-fallback {
+.hero-3d .scroll-hero.is-ready .scroll-hero-fallback {
     opacity: 0;
 }
 
 /* The 3D poster is framed like the canvas, so align it the same way. */
-.hero-3d .scroll-hero-fallback {
+.hero-3d .scroll-hero-fallback,
+.hero-frames .scroll-hero-fallback {
     object-position: center;
+}
+
+/* Phone frames (assets/js/scroll-hero-frames.js), stacked over frame 0. */
+.scroll-hero-frames {
+    position: absolute;
+    inset: 0;
+}
+
+.scroll-hero-frames img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    will-change: opacity;
 }
 
 .scroll-hero-canvas {
@@ -73,7 +92,7 @@
     position: relative;
     z-index: 2;
     margin-top: -100vh;
-    margin-top: -100svh;
+    margin-top: -100lvh;
 }
 
 .scroll-hero-chapter {
@@ -110,7 +129,7 @@
     transform: none;
 }
 
-.scroll-hero-eyebrow {
+.scroll-hero .scroll-hero-eyebrow {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -163,7 +182,7 @@
     color: var(--sh-amber);
 }
 
-.scroll-hero-lead {
+.scroll-hero .scroll-hero-lead {
     max-width: 520px;
     margin: 0 0 32px;
     color: #dfe6f5;
@@ -299,12 +318,12 @@
 }
 
 /* Static fallback: one image, so the later chapters do not need a full screen each. */
-html:not(.hero-3d) .scroll-hero-chapter:not(.is-intro) {
+html:not(.hero-3d):not(.hero-frames) .scroll-hero-chapter:not(.is-intro) {
     min-height: 0;
     padding: 40px 0;
 }
 
-html:not(.hero-3d) .scroll-hero-steps {
+html:not(.hero-3d):not(.hero-frames) .scroll-hero-steps {
     display: none;
 }
 
@@ -318,7 +337,7 @@ html:not(.hero-3d) .scroll-hero-steps {
     pointer-events: none;
 }
 
-html:not(.hero-3d) .scroll-hero-chapter:last-child {
+html:not(.hero-3d):not(.hero-frames) .scroll-hero-chapter:last-child {
     padding-bottom: 140px;
 }
 
@@ -331,7 +350,7 @@ html:not(.hero-3d) .scroll-hero-chapter:last-child {
         background: linear-gradient(180deg, #0f1c3800 0%, #0f1c3800 30%, #0f1c38bf 55%, #0b1630f2 78%);
     }
 
-    html:not(.hero-3d) .scroll-hero-fallback {
+    html:not(.hero-3d):not(.hero-frames) .scroll-hero-fallback {
         object-position: 62% 30%;
     }
 
@@ -344,7 +363,7 @@ html:not(.hero-3d) .scroll-hero-chapter:last-child {
         padding-top: 40vh;
     }
 
-    .scroll-hero-lead {
+    .scroll-hero .scroll-hero-lead {
         font-size: 16px;
     }
 
@@ -384,12 +403,56 @@ html:not(.hero-3d) .scroll-hero-chapter:last-child {
         display: none;
     }
 
-    .scroll-hero-chapter.is-intro {
-        padding-top: 28vh;
+    /* Headline, text and buttons fit on the first screen under the house. */
+    .scroll-hero-chapter {
+        padding-top: 40vh;
+        padding-bottom: 32px;
     }
 
-    .scroll-hero-chapter {
-        padding-bottom: 72px;
+    .scroll-hero-chapter.is-intro {
+        padding-top: 32vh;
+        padding-bottom: 32px;
+    }
+
+    .scroll-hero h1 {
+        margin-bottom: 14px;
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.1;
+    }
+
+    .scroll-hero h2 {
+        margin-bottom: 14px;
+        font-size: clamp(28px, 7.6vw, 34px);
+        line-height: 1.1;
+    }
+
+    .scroll-hero .scroll-hero-eyebrow {
+        margin-bottom: 12px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .scroll-hero-eyebrow::before {
+        width: 18px;
+        flex-basis: 18px;
+    }
+
+    .scroll-hero .scroll-hero-lead {
+        margin-bottom: 20px;
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    /* Keep the buttons clear of the floating WhatsApp and call bubbles. */
+    .scroll-hero-actions {
+        gap: 10px;
+        padding-right: 64px;
+    }
+
+    .scroll-hero-btn {
+        min-height: 46px;
+        padding: 11px 15px;
+        font-size: 14px;
     }
 }
 
