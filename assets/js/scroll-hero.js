@@ -697,6 +697,11 @@ async function start() {
     }
     // Bake the first sky lighting in its own task, then start the loop.
     await yieldToMain();
+    // Start exactly where the poster image (the first paint) left off, so the
+    // fade from poster to live scene is seamless.
+    measure();
+    targetS = stageFromScroll();
+    currentS = targetS;
     applyStage(currentS, 0);
     await yieldToMain();
     built = true;
@@ -809,7 +814,13 @@ async function start() {
         });
         const roadAt = (x, z, pad) => roads.some(([rx, rz, w, d]) => Math.abs(x - rx) < w / 2 + pad && Math.abs(z - rz) < d / 2 + pad);
         // Keep the camera's sight lines to the house clear.
-        const inView = (x, z) => z > 9 && Math.abs(x) < 46;
+        // The camera orbits the front of the house between these angles, and on
+        // phones it sits further back, so keep that whole wedge clear.
+        const inView = (x, z) => {
+            const a = Math.atan2(x, z);
+            const d = Math.hypot(x, z);
+            return (z > 9 && Math.abs(x) < 46) || (d > 12 && d < 85 && a > -1.25 && a < 0.65);
+        };
         const nearPlot = (x, z, pad) => Math.abs(x) < 13 + pad && z > -11 - pad && z < 13 + pad;
 
         // Houses: plastered walls under hipped clay-tile roofs, some flat-roofed.
@@ -902,8 +913,8 @@ async function start() {
                 list.push([x, z]);
             }
         };
-        tryPlace(palms, small ? 180 : 320, 1.2, (x, z) => z > 40 || Math.abs(x) > 18);
-        tryPlace(trees, small ? 160 : 280, 2.5, (x, z) => z > 46);
+        tryPlace(palms, small ? 180 : 320, 1.2, (x, z) => Math.hypot(x, z) > 85);
+        tryPlace(trees, small ? 160 : 280, 2.5, (x, z) => Math.hypot(x, z) > 85);
 
         const palmBend = 0.6;
         const trunkI = new THREE.InstancedMesh(trunkGeometry(1, palmBend), M.trunk, palms.length);

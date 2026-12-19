@@ -42,6 +42,11 @@
     opacity: 0;
 }
 
+/* The 3D poster is framed like the canvas, so align it the same way. */
+.hero-3d .scroll-hero-fallback {
+    object-position: center;
+}
+
 .scroll-hero-canvas {
     position: absolute;
     inset: 0;
@@ -326,7 +331,7 @@ html:not(.hero-3d) .scroll-hero-chapter:last-child {
         background: linear-gradient(180deg, #0f1c3800 0%, #0f1c3800 30%, #0f1c38bf 55%, #0b1630f2 78%);
     }
 
-    .scroll-hero-fallback {
+    html:not(.hero-3d) .scroll-hero-fallback {
         object-position: 62% 30%;
     }
 

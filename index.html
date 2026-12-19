@@ -242,7 +242,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
     <link rel="stylesheet" href="assets/css/premium-theme.css">
     <link rel="stylesheet" href="assets/css/home-refined.css?v=20261104-3">
-    <link rel="stylesheet" href="assets/css/scroll-hero.css?v=20261219-3">
+    <link rel="stylesheet" href="assets/css/scroll-hero.css?v=20261219-4">
 </head>
 
 <body class="home-refined">
@@ -338,7 +338,12 @@
 
     <section class="scroll-hero" id="scrollHero" aria-labelledby="hero-heading">
         <div class="scroll-hero-stage">
-            <img class="scroll-hero-fallback" src="assets/img/gaura-home-render-hero.webp" srcset="assets/img/gaura-home-render-hero-1100.webp 1100w, assets/img/gaura-home-render-hero.webp 2200w" sizes="100vw" alt="Modern two-storey home in Sri Lanka built by Gaura Construction" width="2200" height="1100" fetchpriority="high" decoding="async">
+            <picture>
+                <!-- First paint: the 3D scene's own opening view, so it hands over seamlessly. Reduced motion keeps the finished-house photo. -->
+                <source media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 21/20)" srcset="assets/img/hero-3d-poster-mobile.webp" width="780" height="1688">
+                <source media="(prefers-reduced-motion: no-preference)" srcset="assets/img/hero-3d-poster-1280.webp 1280w, assets/img/hero-3d-poster.webp 1920w" sizes="100vw" width="1920" height="1080">
+                <img class="scroll-hero-fallback" src="assets/img/gaura-home-render-hero.webp" srcset="assets/img/gaura-home-render-hero-1100.webp 1100w, assets/img/gaura-home-render-hero.webp 2200w" sizes="100vw" alt="Two-storey house in Sri Lanka by Gaura Construction, from foundation to completion" width="2200" height="1100" fetchpriority="high" decoding="async">
+            </picture>
             <canvas class="scroll-hero-canvas" aria-hidden="true"></canvas>
             <div class="scroll-hero-shade" aria-hidden="true"></div>
         </div>
@@ -1256,7 +1261,7 @@
             events.forEach(function (e) { window.removeEventListener(e, load, opts); });
             var s = document.createElement("script");
             s.type = "module";
-            s.src = "assets/js/scroll-hero.js?v=20261219-5";
+            s.src = "assets/js/scroll-hero.js?v=20261219-6";
             document.body.appendChild(s);
         }
         events.forEach(function (e) { window.addEventListener(e, load, opts); });
