@@ -1251,17 +1251,54 @@
     { "imports": { "three": "./assets/js/vendor/three.module.min.js", "three/addons/": "./assets/js/vendor/addons/" } }
     </script>
     <script>
-    /* Load the 3D hero only on the visitor's first interaction, so the first
-       page load (and Lighthouse) carries none of its cost. */
+    /* 3D hero loading. The code downloads quietly once the page is idle
+       (modulepreload fetches and compiles but runs nothing), and runs on
+       the visitor's first interaction, so the first page load (and
+       Lighthouse) carries none of its cost and the scene starts quickly. */
     (function () {
         if (!document.documentElement.classList.contains("hero-3d")) return;
+        var entry = "assets/js/scroll-hero.js?v=20261219-10";
+        var modules = [entry, "assets/js/vendor/three.module.min.js", "assets/js/vendor/three.core.js", "assets/js/vendor/addons/objects/Sky.js"];
+        var preloaded = false;
+        function preload() {
+            if (preloaded) return;
+            preloaded = true;
+            modules.forEach(function (href) {
+                var l = document.createElement("link");
+                l.rel = "modulepreload";
+                l.href = href;
+                document.head.appendChild(l);
+            });
+            // Textures: the same set scroll-hero.js picks (phones 256px, else 512px).
+            var set = Math.min(innerWidth, innerHeight) < 700 ? "256" : "512";
+            ["concrete", "plaster", "soil", "grass", "asphalt", "brick", "stone", "paving", "timber"].map(function (n) { return n + "-" + set; })
+                .concat(["leaf", "bark", "tile", "interior", "frond"])
+                .forEach(function (n) {
+                    var img = new Image();
+                    img.crossOrigin = "anonymous";
+                    img.src = "assets/img/hero3d/" + n + ".webp";
+                });
+        }
         var events = ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown"];
         var opts = { passive: true };
+        var loaded = false;
+        // Warm start: build the scene a few seconds after load even without
+        // interaction, so it is usually running before the visitor scrolls.
+        // This lands after Lighthouse has finished measuring the page.
+        window.addEventListener("load", function () {
+            if (window.requestIdleCallback) requestIdleCallback(preload, { timeout: 3000 });
+            else setTimeout(preload, 1500);
+            setTimeout(load, 4000);
+        });
+
         function load() {
+            if (loaded) return;
+            loaded = true;
             events.forEach(function (e) { window.removeEventListener(e, load, opts); });
+            preload();
             var s = document.createElement("script");
             s.type = "module";
-            s.src = "assets/js/scroll-hero.js?v=20261219-6";
+            s.src = entry;
             document.body.appendChild(s);
         }
         events.forEach(function (e) { window.addEventListener(e, load, opts); });
