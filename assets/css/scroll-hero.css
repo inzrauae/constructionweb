@@ -1,0 +1,396 @@
+/* Home page scroll hero: a pinned full-screen 3D scene (assets/js/scroll-hero.js)
+   with the stage chapters scrolling over it. Without WebGL, or with reduced
+   motion, the pinned stage shows a static render instead. */
+
+.scroll-hero {
+    --sh-navy: #0f1c38;
+    --sh-navy-2: #152649;
+    --sh-amber: #ffaa17;
+    --sh-header: 124px;
+    position: relative;
+    isolation: isolate;
+    background: var(--sh-navy);
+    color: #fff;
+}
+
+.scroll-hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background:
+        radial-gradient(120% 70% at 70% 62%, #2b4378 0%, #1a2c55 45%, var(--sh-navy) 100%);
+}
+
+.scroll-hero-fallback {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right 40%;
+}
+
+/* The photo is the first paint; the 3D scene fades in over it once ready. */
+.scroll-hero-fallback {
+    transition: opacity 900ms ease;
+}
+
+.scroll-hero.is-ready .scroll-hero-fallback {
+    opacity: 0;
+}
+
+.scroll-hero-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 900ms ease;
+}
+
+.scroll-hero.is-ready .scroll-hero-canvas {
+    opacity: 1;
+}
+
+.scroll-hero-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0b1630e6 0%, #0f1c38b3 30%, #0f1c3840 52%, #0f1c3800 70%);
+}
+
+/* Chapters scroll over the pinned stage. */
+.scroll-hero-chapters {
+    position: relative;
+    z-index: 2;
+    margin-top: -100vh;
+    margin-top: -100svh;
+}
+
+.scroll-hero-chapter {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 96px 0 120px;
+}
+
+.scroll-hero-chapter.is-intro {
+    min-height: calc(100vh - var(--sh-header));
+    min-height: calc(100svh - var(--sh-header));
+    padding-top: 56px;
+}
+
+.scroll-hero-chapter > .container {
+    width: 100%;
+}
+
+.scroll-hero-copy {
+    max-width: 600px;
+}
+
+.scroll-hero.is-ready .scroll-hero-copy {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.scroll-hero.is-ready .is-intro .scroll-hero-copy,
+.scroll-hero.is-ready .scroll-hero-chapter.is-visible .scroll-hero-copy {
+    opacity: 1;
+    transform: none;
+}
+
+.scroll-hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
+    color: #ffd37e;
+    font-family: var(--body-font), Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.scroll-hero-eyebrow::before {
+    width: 26px;
+    height: 2px;
+    flex: 0 0 26px;
+    background: var(--sh-amber);
+    content: "";
+}
+
+.scroll-hero-eyebrow b {
+    color: #fff;
+    font-weight: 700;
+}
+
+.scroll-hero h1,
+.scroll-hero h2 {
+    margin: 0 0 24px;
+    color: #fff;
+    font-family: var(--primary-font), Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -1.6px;
+    text-shadow: 0 2px 24px #0b163066;
+}
+
+.scroll-hero h1 {
+    font-size: clamp(40px, 4.6vw, 66px);
+    line-height: 1.04;
+}
+
+.scroll-hero h2 {
+    font-size: clamp(36px, 4.4vw, 62px);
+    line-height: 1.05;
+}
+
+.scroll-hero h1 span,
+.scroll-hero h2 span {
+    display: block;
+    color: var(--sh-amber);
+}
+
+.scroll-hero-lead {
+    max-width: 520px;
+    margin: 0 0 32px;
+    color: #dfe6f5;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.scroll-hero-chapter:not(:has(.scroll-hero-actions)) .scroll-hero-lead {
+    margin-bottom: 0;
+}
+
+.scroll-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.scroll-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 14px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: var(--primary-font), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, color 200ms ease;
+}
+
+.scroll-hero-btn span {
+    transition: transform 200ms ease;
+}
+
+.scroll-hero-btn:hover span {
+    transform: translateX(3px);
+}
+
+.scroll-hero-btn.is-primary {
+    background: var(--sh-amber);
+    color: #1b1404;
+}
+
+.scroll-hero-btn.is-primary:hover,
+.scroll-hero-btn.is-primary:focus-visible {
+    background: #ffbe45;
+    color: #1b1404;
+}
+
+.scroll-hero-btn.is-quiet {
+    border-color: #ffffff59;
+    background: #0f1c3866;
+    color: #fff;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.scroll-hero-btn.is-quiet:hover,
+.scroll-hero-btn.is-quiet:focus-visible {
+    border-color: #fff;
+    color: #fff;
+}
+
+.scroll-hero-btn:focus-visible,
+.scroll-hero-steps button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Stage rail, pinned to the bottom of the viewport while the hero is on screen. */
+.scroll-hero-steps {
+    position: sticky;
+    bottom: 22px;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 0;
+    padding: 0 16px;
+    pointer-events: none;
+}
+
+.scroll-hero-steps ol {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #ffffff26;
+    border-radius: 999px;
+    background: #0b1630b3;
+    list-style: none;
+    pointer-events: auto;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.scroll-hero-steps button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #b9c4dc;
+    font-family: var(--primary-font), Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 250ms ease, color 250ms ease;
+}
+
+.scroll-hero-steps button b {
+    color: var(--sh-amber);
+}
+
+.scroll-hero-steps button:hover {
+    color: #fff;
+}
+
+.scroll-hero-steps button.is-active {
+    background: var(--sh-amber);
+    color: #1b1404;
+}
+
+.scroll-hero-steps button.is-active b {
+    color: #1b1404;
+}
+
+/* Static fallback: one image, so the later chapters do not need a full screen each. */
+html:not(.hero-3d) .scroll-hero-chapter:not(.is-intro) {
+    min-height: 0;
+    padding: 40px 0;
+}
+
+html:not(.hero-3d) .scroll-hero-steps {
+    display: none;
+}
+
+/* The stage rail only works once the scene is running. */
+.scroll-hero-steps ol {
+    transition: opacity 400ms ease;
+}
+
+.scroll-hero:not(.is-ready) .scroll-hero-steps ol {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html:not(.hero-3d) .scroll-hero-chapter:last-child {
+    padding-bottom: 140px;
+}
+
+@media (max-width: 991px) {
+    .scroll-hero {
+        --sh-header: 76px;
+    }
+
+    .scroll-hero-shade {
+        background: linear-gradient(180deg, #0f1c3800 0%, #0f1c3800 30%, #0f1c38bf 55%, #0b1630f2 78%);
+    }
+
+    .scroll-hero-fallback {
+        object-position: 62% 30%;
+    }
+
+    .scroll-hero-chapter {
+        align-items: flex-end;
+        padding: 80px 0 110px;
+    }
+
+    .scroll-hero-chapter.is-intro {
+        padding-top: 40vh;
+    }
+
+    .scroll-hero-lead {
+        font-size: 16px;
+    }
+
+    .scroll-hero-steps button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .scroll-hero-steps button:not(.is-active) {
+        font-size: 0;
+        gap: 0;
+    }
+
+    .scroll-hero-steps button:not(.is-active) b {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 575px) {
+    .scroll-hero .container {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .scroll-hero h1,
+    .scroll-hero h2 {
+        letter-spacing: -1px;
+    }
+
+    .scroll-hero-btn {
+        min-height: 50px;
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+
+    .scroll-hero-steps {
+        display: none;
+    }
+
+    .scroll-hero-chapter.is-intro {
+        padding-top: 28vh;
+    }
+
+    .scroll-hero-chapter {
+        padding-bottom: 72px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hero-copy,
+    .scroll-hero-canvas {
+        transition: none;
+    }
+}

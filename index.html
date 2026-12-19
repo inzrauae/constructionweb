@@ -211,7 +211,16 @@
 
     <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
 
-    <link rel="preload" as="image" href="assets/img/gaura-construction-overlay-hero-v2.webp" imagesrcset="assets/img/gaura-construction-overlay-hero-v2-960.webp 960w, assets/img/gaura-construction-overlay-hero-v2.webp 1774w" imagesizes="100vw" fetchpriority="high">
+    <script>
+    (function () {
+        try {
+            var ok = !!window.WebGL2RenderingContext &&
+                !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("importmap"));
+            var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (ok && !still) document.documentElement.classList.add("hero-3d");
+        } catch (e) {}
+    })();
+    </script>
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/animate.min.css">
     <link rel="stylesheet" href="assets/css/keyframe-animation.css">
@@ -233,6 +242,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
     <link rel="stylesheet" href="assets/css/premium-theme.css">
     <link rel="stylesheet" href="assets/css/home-refined.css?v=20261104-3">
+    <link rel="stylesheet" href="assets/css/scroll-hero.css?v=20261219-3">
 </head>
 
 <body class="home-refined">
@@ -326,37 +336,78 @@
     <!--/.popupsearch-box-->
     <div id="searchbox-overlay"></div>
 
-    <section class="slider-section" aria-labelledby="hero-heading">
-        <div class="container">
-            <div class="home-hero">
-                <div class="slider-content-wrap">
-                    <div class="slider-content">
-                        <div class="slider-caption medium">
-                            <div class="inner-layer">
-                                <span>Residential &bull; Commercial &bull; Industrial</span>
-                            </div>
-                        </div>
-                        <div class="slider-caption big">
-                            <div class="inner-layer">
-                                <h1 id="hero-heading">Best Construction Company in Sri Lanka - <span>Gaura Construction</span></h1>
-                            </div>
-                        </div>
-                        <div class="slider-caption small">
-                            <div class="inner-layer">
-                                <p>Sri Lanka's trusted construction partner for residential, commercial &amp; industrial projects. Quality builds, expert design, and complete renovation services island-wide.</p>
-                            </div>
-                        </div>
-                        <div class="slider-btn">
-                            <a href="./contact" id="heroGetSolutionBtn" class="default-btn" onclick="window.location.href='./contact'; return false;">Get Solution</a>
-                            <a href="assets/profile/gaura construction.pdf" download class="default-btn profile-btn">&#8681; Company Profile</a>
+    <section class="scroll-hero" id="scrollHero" aria-labelledby="hero-heading">
+        <div class="scroll-hero-stage">
+            <img class="scroll-hero-fallback" src="assets/img/gaura-home-render-hero.webp" srcset="assets/img/gaura-home-render-hero-1100.webp 1100w, assets/img/gaura-home-render-hero.webp 2200w" sizes="100vw" alt="Modern two-storey home in Sri Lanka built by Gaura Construction" width="2200" height="1100" fetchpriority="high" decoding="async">
+            <canvas class="scroll-hero-canvas" aria-hidden="true"></canvas>
+            <div class="scroll-hero-shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="scroll-hero-chapters">
+            <div class="scroll-hero-chapter is-intro" data-stage="1">
+                <div class="container">
+                    <div class="scroll-hero-copy">
+                        <p class="scroll-hero-eyebrow">Residential &bull; Commercial &bull; Industrial</p>
+                        <h1 id="hero-heading">Best Construction Company in Sri Lanka - <span>Gaura Construction</span></h1>
+                        <p class="scroll-hero-lead">Sri Lanka's trusted construction partner for residential, commercial &amp; industrial projects. Quality builds, expert design, and complete renovation services island-wide.</p>
+                        <div class="scroll-hero-actions">
+                            <a href="./contact" id="heroGetSolutionBtn" class="scroll-hero-btn is-primary">Get Solution <span aria-hidden="true">&rarr;</span></a>
+                            <a href="assets/profile/gaura construction.pdf" download class="scroll-hero-btn is-quiet">Company Profile <span aria-hidden="true">&darr;</span></a>
                         </div>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <img src="assets/img/gaura-construction-overlay-hero-v2.webp" srcset="assets/img/gaura-construction-overlay-hero-v2-960.webp 960w, assets/img/gaura-construction-overlay-hero-v2.webp 1774w" sizes="100vw" alt="Best Construction Company in Sri Lanka - Gaura Construction" fetchpriority="high" width="1774" height="887" decoding="async">
+            </div>
+            <div class="scroll-hero-chapter" data-stage="2">
+                <div class="container">
+                    <div class="scroll-hero-copy">
+                        <p class="scroll-hero-eyebrow"><b>02</b> Structure</p>
+                        <h2>Engineered frames, <span>built to last.</span></h2>
+                        <p class="scroll-hero-lead">Reinforced concrete columns, beams and slabs, designed by qualified engineers and built under site supervision.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hero-chapter" data-stage="3">
+                <div class="container">
+                    <div class="scroll-hero-copy">
+                        <p class="scroll-hero-eyebrow"><b>03</b> Brickwork</p>
+                        <h2>Walls that go up <span>straight and true.</span></h2>
+                        <p class="scroll-hero-lead">Skilled masons and quality materials, course after course, with openings set out exactly to the drawings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hero-chapter" data-stage="4">
+                <div class="container">
+                    <div class="scroll-hero-copy">
+                        <p class="scroll-hero-eyebrow"><b>04</b> Finishing</p>
+                        <h2>The details that <span>make it a home.</span></h2>
+                        <p class="scroll-hero-lead">Plaster, glazing, timber, stone cladding and MEP services, finished by one coordinated team.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hero-chapter" data-stage="5">
+                <div class="container">
+                    <div class="scroll-hero-copy">
+                        <p class="scroll-hero-eyebrow"><b>05</b> Completed home</p>
+                        <h2>From the first footing <span>to the front door.</span></h2>
+                        <p class="scroll-hero-lead">Design, build, finish and hand over: your whole project, managed by Gaura Construction.</p>
+                        <div class="scroll-hero-actions">
+                            <a href="./projects" class="scroll-hero-btn is-primary">View our projects <span aria-hidden="true">&rarr;</span></a>
+                            <a href="./contact" class="scroll-hero-btn is-quiet">Get a free quote</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <nav class="scroll-hero-steps" aria-label="Construction stages">
+            <ol>
+                <li><button type="button" data-go="1"><b>01</b> Foundation</button></li>
+                <li><button type="button" data-go="2"><b>02</b> Structure</button></li>
+                <li><button type="button" data-go="3"><b>03</b> Brickwork</button></li>
+                <li><button type="button" data-go="4"><b>04</b> Finishing</button></li>
+                <li><button type="button" data-go="5"><b>05</b> Completed</button></li>
+            </ol>
+        </nav>
     </section>
     <!--/.slider-section-->
 
@@ -1191,6 +1242,26 @@
     <script src="assets/js/main.js?v=20261104-1" defer></script>
     <script src="assets/js/quote-calculator.js?v=20260404-1" defer></script>
     <script src="assets/js/home-refined.js?v=20261104-1" defer></script>
+    <script type="importmap">
+    { "imports": { "three": "./assets/js/vendor/three.module.min.js", "three/addons/": "./assets/js/vendor/addons/" } }
+    </script>
+    <script>
+    /* Load the 3D hero only on the visitor's first interaction, so the first
+       page load (and Lighthouse) carries none of its cost. */
+    (function () {
+        if (!document.documentElement.classList.contains("hero-3d")) return;
+        var events = ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown"];
+        var opts = { passive: true };
+        function load() {
+            events.forEach(function (e) { window.removeEventListener(e, load, opts); });
+            var s = document.createElement("script");
+            s.type = "module";
+            s.src = "assets/js/scroll-hero.js?v=20261219-5";
+            document.body.appendChild(s);
+        }
+        events.forEach(function (e) { window.addEventListener(e, load, opts); });
+    })();
+    </script>
 
 </body>
 

@@ -361,7 +361,7 @@
     position: absolute;
     inset: 0;
     object-fit: cover;
-    object-position: center top;
+    object-position: right 40%;
 }
 
 .home-refined .slider-content-wrap {
@@ -1555,7 +1555,7 @@
     }
 
     .home-refined .hero-image img {
-        object-position: right top;
+        object-position: right 40%;
     }
 
     .home-refined .slider-btn .default-btn {
