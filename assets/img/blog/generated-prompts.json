@@ -1,0 +1,25 @@
+{
+  "method": "Built-in image_gen",
+  "images": [
+    {
+      "name": "house-building-cost",
+      "prompt": "Wide landscape editorial architectural photograph for a Sri Lankan house building cost guide. Contemporary modest two storey tropical home under final construction, white rendered walls, timber accents, garden palms, foreground worktable with rolled drawings and calculator. Warm natural daylight, realistic materials, premium clean composition. No text, logos or watermarks.",
+      "asset": "assets/img/blog/house-building-cost-generated.webp"
+    },
+    {
+      "name": "concrete-slab-cost",
+      "prompt": "Wide landscape editorial construction photograph for a Sri Lankan concrete slab cost guide. Close perspective of carefully tied steel reinforcement mesh and timber slab formwork on a residential building site, finished concrete columns beyond, tropical green trees in background. Realistic engineering details, natural daylight, crisp professional photography. No text, logos or watermarks.",
+      "asset": "assets/img/blog/concrete-slab-cost-generated.webp"
+    },
+    {
+      "name": "house-construction-estimate",
+      "prompt": "Wide landscape editorial photograph for a Sri Lankan house construction estimate guide. Quantity surveyor desk with architectural house floor plans, calculator, pencil, measuring tape and neatly stacked blank estimate sheets; small architectural model of a modest tropical house beside them. Warm daylight, realistic textures, premium composition. No readable text, no logos, no watermarks.",
+      "asset": "assets/img/blog/house-construction-estimate-generated.webp"
+    },
+    {
+      "name": "interior-work-cost",
+      "prompt": "Wide landscape editorial architectural interior photograph for a Sri Lankan interior work cost guide. Beautiful achievable contemporary tropical living room, cream porcelain floor tiles, warm wood cabinetry, simple gypsum ceiling with recessed lighting, neutral sofa, large windows overlooking tropical plants. Natural daylight, realistic materials, restrained elegant finish. No people, text, logos or watermarks.",
+      "asset": "assets/img/blog/interior-work-cost-generated.webp"
+    }
+  ]
+}

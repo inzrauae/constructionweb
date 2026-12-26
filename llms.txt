@@ -44,6 +44,10 @@ Named engineering staff published on the site:
 These pages answer specific factual questions and carry the underlying figures and methodology.
 
 - [House construction cost per square foot in Sri Lanka (2026)](https://www.gauraconstruction.lk/blog-house-construction-cost-sri-lanka): per-square-foot ranges by build tier (Budget, Standard, Semi-Luxury, Luxury, Premium).
+- [Cost to Build a House in Sri Lanka (2026)](https://www.gauraconstruction.lk/blog-cost-to-build-a-house-in-sri-lanka): total budgets by house size, cost split by stage, and extra costs when building on your own land.
+- [Concrete Slab Cost Per Square Foot in Sri Lanka (2026)](https://www.gauraconstruction.lk/blog-concrete-slab-cost-sri-lanka): slab rates by thickness, a worked 1,000 sq ft example, and ready-mix vs site-mix break-even.
+- [Sample House Construction Estimate (PDF) (2026)](https://www.gauraconstruction.lk/blog-sample-house-construction-estimate-sri-lanka): itemised quantities, rates and totals for a 1,000 sq ft house, with a PDF download.
+- [Interior Work Cost Per Sq Ft With Material (2026)](https://www.gauraconstruction.lk/blog-interior-cost-per-sq-ft-sri-lanka): tiling, painting, ceiling, partition and pantry rates, with a 1,000 sq ft worked example.
 - [Construction cost calculator](https://www.gauraconstruction.lk/construction-cost-calculator): interactive per-square-foot estimator using the tiers above.
 - [How long it takes to build a house in Sri Lanka](https://www.gauraconstruction.lk/blog-house-construction-timeline-sri-lanka): stage-by-stage schedule from approvals to handover.
 - [Construction contracts in Sri Lanka](https://www.gauraconstruction.lk/blog-construction-contract-guide-sri-lanka): scope, BOQ, payment stages, penalties, warranty.
